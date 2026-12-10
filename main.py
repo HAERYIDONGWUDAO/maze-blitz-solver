@@ -13,14 +13,13 @@ def solve_one(rows,R,C):
     frontier=[start];dist=0
     while frontier:
         dist+=1
-        nxt=[]
-        ap=nxt.append
+        nxt=[];ap=nxt.append;g=grid
         for p in frontier:
             for q in (p-1,p+1,p-stride,p+stride):
                 if q==goal:
                     return dist
-                if grid[q]!=35:
-                    grid[q]=35;ap(q)
+                if g[q]!=35:
+                    g[q]=35;ap(q)
         frontier=nxt
     return -1
 
@@ -34,13 +33,13 @@ def main():
     if not lines:
         out=''
     else:
-        t=int(lines[0]);idx=1;res=[]
+        t=int(lines[0]);idx=1;res=[];push=res.append
         for _ in range(t):
             while idx<len(lines) and not lines[idx].strip():idx+=1
             if idx>=len(lines):break
             R,C=map(int,lines[idx].split());idx+=1
             rows=lines[idx:idx+R];idx+=R
-            res.append(str(solve_one(rows,R,C)))
+            push(str(solve_one(rows,R,C)))
         out='\n'.join(res)+'\n'
     if name:
         os.makedirs('/output',exist_ok=True)
